@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Target Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-glow"></div>
+        <img src="../icons/icon-48.png" alt="Live Target Tracker" class="app-logo">
+        <div class="title-meta">
+          <h1>Live Tracker</h1>
+          <span class="version-tag">v1.0.0</span>
+        </div>
+      </div>
+      <div class="status-indicator">
+        <div class="pulse-ring green"></div>
+        <span class="status-text">Active</span>
+      </div>
+    </header>
+
+    <!-- Main Controller Card -->
+    <section class="controller-card">
+      <button id="btn-select" class="btn-primary">
+        <span class="btn-icon">🎯</span>
+        <span class="btn-text">Track New Element</span>
+      </button>
+
+      <div class="settings-grid">
+        <div class="setting-item">
+          <label for="select-interval">Interval</label>
+          <div class="select-wrapper">
+            <select id="select-interval">
+              <option value="5">Every 5 Seconds</option>
+              <option value="10">Every 10 Seconds</option>
+              <option value="30">Every 30 Seconds</option>
+              <option value="60">Every 1 Minute</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <label for="select-sound">Alert Sound</label>
+          <div class="sound-control-group">
+            <div class="select-wrapper">
+              <select id="select-sound">
+                <option value="chime">Electronic Chime</option>
+                <option value="success">Success Beep</option>
+                <option value="alert">Alert Buzz</option>
+                <option value="silent">No Sound (Silent)</option>
+              </select>
+            </div>
+            <button id="btn-test-sound" class="btn-icon-only" title="Test Sound">🔊</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="global-switch-row">
+        <span>Enable Live Tracking</span>
+        <label class="switch">
+          <input type="checkbox" id="checkbox-global-active" checked>
+          <span class="slider round"></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Selection Status Box (Hidden by default, shown during selection) -->
+    <section id="selection-status-box" class="selection-status-box hidden">
+      <div class="selection-pulse"></div>
+      <div class="selection-content">
+        <h3>Selection Mode Active</h3>
+        <p>Go to your active browser tab, hover over any element containing text, and click it to select.</p>
+        <div class="selection-actions">
+          <button id="btn-cancel-selection" class="btn-secondary btn-small">Cancel Selection (ESC)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tracker List Section -->
+    <section class="tracker-section">
+      <div class="section-header">
+        <h2>Monitored Elements</h2>
+        <span id="tracker-count" class="badge">0</span>
+      </div>
+      
+      <div id="tracker-list-container" class="tracker-list">
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon">🔍</div>
+          <h3>No elements tracked yet</h3>
+          <p>Click "Track New Element" above and select any section of a web page to begin monitoring.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- History Log Section -->
+    <section class="history-section">
+      <div class="section-header">
+        <h2>Change Logs</h2>
+        <button id="btn-clear-logs" class="btn-link btn-small">Clear Logs</button>
+      </div>
+      <div id="log-list" class="log-list">
+        <!-- Logs populated dynamically -->
+        <div id="empty-logs" class="empty-state-logs">
+          <p>No change events recorded yet</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+  <script src="sidepanel.js"></script>
+</body>
+</html>

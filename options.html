@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Live Tracker Options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-container">
+    <!-- Global Active Switch -->
+    <section class="section-header">
+      <h2>Global Tracking Settings</h2>
+    </section>
+
+    <div class="setting-item">
+      <label for="global-active">Enable Live Tracking</label>
+      <label class="switch">
+        <input type="checkbox" id="global-active" checked>
+        <span class="slider round"></span>
+      </label>
+    </div>
+
+    <!-- Interval Setting -->
+    <div class="setting-item">
+      <label for="check-interval">Default Check Interval (seconds)</label>
+      <div class="select-wrapper">
+        <select id="check-interval">
+          <option value="5">5</option>
+          <option value="10">10</option>
+          <option value="30">30</option>
+          <option value="60">60</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Alert Sound Setting -->
+    <div class="setting-item">
+      <label for="alert-sound">Default Alert Sound</label>
+      <div class="select-wrapper">
+        <select id="alert-sound">
+          <option value="chime">Electronic Chime</option>
+          <option value="success">Success Beep</option>
+          <option value="alert">Alert Buzz</option>
+          <option value="silent">No Sound (Silent)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Test Sound Button -->
+    <button id="btn-test-sound" class="btn-primary">Test Selected Sound</button>
+
+    <div class="section-header">
+      <h2>Advanced</h2>
+    </div>
+
+    <!-- Reset Button -->
+    <button id="btn-reset" class="btn-secondary">Reset to Defaults</button>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

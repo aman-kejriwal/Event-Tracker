@@ -1,0 +1,23 @@
+{
+  "env": {
+    "browser": true,
+    "chrome": true,
+    "es2022": true
+  },
+  "extends": [
+    "eslint:recommended",
+    "plugin:chrome/recommended"
+  ],
+  "parserOptions": {
+    "sourceType": "module",
+    "ecmaVersion": 2022
+  },
+  "rules": {
+    "no-console": "warn",
+    "no-unused-vars": "error",
+    "eqeqeq": "error",
+    "semi": ["error", "always"],
+    "quotes": ["error", "double"],
+    "openshift/inject-css-inject-target": "error"
+  }
+}
